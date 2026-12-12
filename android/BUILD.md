@@ -1,8 +1,10 @@
-# Game Folder Launcher 1.1.0 · Build 2
+# NFS5 Android Launcher · 1.1.0 build 2
 
 [English overview](../README.en.md) · [简体中文首页](../README.md)
 
-This launcher checks a selected game folder and sends a [user-confirmed request](../docs/launch.md) to a separate runtime. It contains no engine. The APK declares no permissions and packages only the compiled manifest, resources and a single DEX. Its application ID is `org.nfs5tools.datacheck`, with minimum API 26 and target API 35.
+The published 1.1.0 build 2 appears on Android as **Game Folder Launcher** or **游戏目录启动器**. Its package ID and on-device names remain unchanged.
+
+This companion launcher for *Need for Speed: Porsche Unleashed* checks a selected game folder and sends a [user-confirmed request](../docs/launch.md) to a separate runtime. It contains no engine. The APK declares no permissions and packages only the compiled manifest, resources and a single DEX. Its application ID is `org.nfs5tools.datacheck`, with minimum API 26 and target API 35.
 
 本程序检查游戏目录，并按用户确认的目标调用独立安装的兼容程序。APK 不含游戏引擎。应用不声明权限。APK 只含编译后的清单、资源和一个 DEX。
 

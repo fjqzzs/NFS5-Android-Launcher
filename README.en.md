@@ -1,23 +1,33 @@
-# ![Game Folder Launcher](docs/launcher.svg)
+# ![Need for Speed: Porsche Unleashed · NFS5 Android Launcher](docs/launcher.svg)
 
 <div align="center">
 
 **Need for Speed: Porsche Unleashed**<br>
-Unofficial launcher · [Get 1.1.0 b2](https://github.com/fjqzzs/NFS5-Game-Folder-Launcher/releases/tag/v1.1.0-b2)
+《极品飞车5：保时捷之旅》<br>
+**Unofficial Android Launcher**<br>
+[**Get APK**](https://github.com/fjqzzs/NFS5-Android-Launcher/releases/download/v1.1.0-b2/NFS5-Launcher-v1.1.0-b2.apk) · [1.1.0 b2 preview](https://github.com/fjqzzs/NFS5-Android-Launcher/releases/tag/v1.1.0-b2) · [Verify](docs/verification.md)
 
 [简体中文](README.md) · **English**<br>
-[Android](#go-android) · [Desktop](#go-desktop) · [Check results](#go-report) · [FAQ](#go-faq)
+[Android](#go-android) · [Check results](#go-report) · [Desktop](#go-desktop) · [FAQ](#go-faq)
 
 </div>
 
-Check your PC copy of *Porsche Unleashed* (also known as *Porsche 2000*) for missing files and all four Evolution movies. You can run the checks without an engine, then use a local app to play.
+This companion launcher grew out of an unofficial Android port of *Need for Speed: Porsche Unleashed* (*Porsche 2000*). It recognizes known PC 3.0 and 3.5 executables, checks tracks, language files and all four Evolution movies, then sends a launch request to the app you choose.
 
 > [!IMPORTANT]
-> **Bring your own game files.** On Android, you also need an app that runs the PC game. The launcher only reads files. Playing may change saves and replays. **Back them up and use a working copy.**
+> **To check files**, all you need is your own PC installation and this APK.<br>
+> **To race on Android**, you also need a separate app that can run the game. The public APK contains no game files or native port engine.<br>
+> [**Hardware test**](docs/verification.md)　An ARM64 handheld passed the file checks. Installation of the external app was blocked. We could not test the main menu or racing on that device.
 
-## Quick start
+<a name="go-android"></a>
 
-Extract the game and select the folder containing these four items.
+## Get started on Android
+
+Use Android 8.0 or later. Back up your saves and replays first. The launcher reads files. The app running the game can write to them, so use a working copy.
+
+### 1. Prepare your game folder
+
+Copy your PC installation to your phone or handheld. Extract any archive first. Find the folder where you can see all four items below. Keep the rest of the installation, too.
 
 ```text
 Game folder/
@@ -27,48 +37,62 @@ Game folder/
 └── GameData/
 ```
 
-<a name="go-android"></a>
+### 2. Install and check
 
-## Android
+1. Download [`NFS5-Launcher-v1.1.0-b2.apk`](https://github.com/fjqzzs/NFS5-Android-Launcher/releases/download/v1.1.0-b2/NFS5-Launcher-v1.1.0-b2.apk). [Verify the file](docs/verification.md) before installing it. Look for **Game Folder Launcher** or **游戏目录启动器** on your home screen, depending on the system language.
+2. Tap **Choose game folder**. Open the working copy in the system picker, tap **Use this folder** and allow access. On some handhelds, use the D-pad to highlight the folder and press Enter to open it.
+3. Review the [check results](#go-report). If the basic count falls short of `4/4`, tap **Choose another folder**. At `4/4`, two launch options appear. If you only wanted to check files, you’re done.
 
-**Android 8.0 or later**　·　English / 简体中文　·　[Build the APK](android/BUILD.md)
+### 3. Choose how to launch
 
-1. Download `NFS5-Launcher-v1.1.0-b2.apk` from the [preview release](https://github.com/fjqzzs/NFS5-Game-Folder-Launcher/releases/tag/v1.1.0-b2). [Verify the APK](docs/verification.md) before installing. If you only have the source ZIP, follow the build guide above to build and sign the APK.
-2. Tap **Choose game folder** and confirm the working copy in the system picker. If the basic check falls short of `4/4`, tap **Choose another folder**.
-3. Read the [check results](#go-report). To play, follow the instructions below for the app you use.
+**Using GameNative**　Add a custom game in the [standard GameNative app](https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.2). Select `Porsche.exe` in your working copy. Confirm that you can play it directly from that library first. If import moved the game, select the imported copy in the launcher.
 
-### Launch with GameNative
+Tap **Launch with GameNative**, verify the local game ID and tap **Launch**. GameNative opens the matching library entry. Check the ID again if you change folders.
 
-Add a custom game in the [standard GameNative app](https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.2). Select `Porsche.exe` in your working copy and make sure GameNative can run it on its own. If the import moved the files, select the imported copy in the launcher.
-
-Tap **Launch with GameNative**, verify the local game ID and tap **Launch**. The launcher sends only the ID and game type. GameNative opens the matching entry in its own library.
+**Using another app**　Tap **Other compatible apps**. Only apps that implement this project’s [OPEN_GAME interface](docs/launch.md) appear here. Confirm the receiving app and the copy it will open before sharing the folder location.
 
 <details>
-<summary><strong>Missing ID, wrong copy or want to save the ID?</strong></summary>
+<summary><strong>Why am I asked for an ID even without GameNative?</strong></summary>
 
-- Check `appId` in the current copy’s `.gamenative` file. The launcher tries to fill it in. You can also enter the verified number yourself. Do not use a Steam ID or game version.
-- Copying or reimporting a game may change its ID. Selecting a folder does not update GameNative’s library. If you cannot verify the ID, launch directly from that library.
-- Select **Remember this number on this device** to confirm it from the home screen next time. Tap **Forget saved ID** when switching copies.
+- Cancel if you haven’t imported the game. This version asks for the number before it checks whether GameNative can open. Never guess the ID or enter a Steam ID or PC version number.
+- Check the suggested ID against `appId` in the imported copy’s `.gamenative` file. You can enter a verified ID manually. If the ID is unavailable, use GameNative’s library directly.
+- Select **Remember this number on this device** to confirm the launch from the home screen next time. Tap **Forget saved ID** before switching copies. Only the number is saved.
+- If Android blocks the external app, keep system protections enabled. File checks still work.
 
 </details>
 
 <details>
-<summary><strong>Use another compatible app</strong></summary>
+<summary><strong>Why is the list of compatible apps empty?</strong></summary>
 
-Tap **Other compatible apps**, choose a trusted receiver and confirm sharing the folder location. Only apps that implement [OPEN_GAME v1](docs/launch.md) appear here. The receiver needs its own access to the folder. Check which copy it will use before you start.
+`OPEN_GAME` is specific to this project. A Windows compatibility app may not implement it. A receiver also needs its own access to the folder.
+
+If neither option works, you can still check files. Make sure the external app can run this copy on its own. If it does and a launch request fails, please [report the problem](CONTRIBUTING.md).
 
 </details>
 
-> [!NOTE]
-> We checked the GameNative v1.4.2 interface. Gameplay with GameNative on ARM hardware remains untested. The main menu and replay tests on the emulator used a separate test receiver.
+<a name="go-report"></a>
+
+## Check results
+
+`4/4` covers the four basic items. Tracks, movies and language files have separate counts. You still need to start the game to confirm that it runs.
+
+| Item | What it means |
+| --- | --- |
+| Basic items `4/4` | Both files and both folders are present and nonempty. If something is missing, check whether you selected the parent folder. |
+| Evolution movies | Look for `er1pc-av.mad` through `er4pc-av.mad` in `FEData/Movies/`. Restore missing movies from your own media. |
+| Language files | The report covers three text tables, 15 fonts and nine layouts. Each language uses a different subset. |
+| PC version · Android | The launcher compares the SHA-256 of `Porsche.exe` with known 3.0 and 3.5 samples and reads `version.txt` separately. Check your source if the fingerprint is unknown or the two disagree. |
+| Tracks and textures · Android | It checks 15 track files and counts nonempty PNGs in `texpack-local/`. A count cannot tell you whether a texture renders correctly. |
+
+The desktop `check_game.py` script covers the first three rows. Exit code `0` means the basic check passed, `1` indicates a folder problem and `2` indicates a usage error. The tools never download missing files.
 
 <a name="go-desktop"></a>
 
-## Desktop
+## Optional desktop tools
 
 **Python 3.10 or later**　·　Windows / Linux / macOS
 
-Extract the [source ZIP](https://github.com/fjqzzs/NFS5-Game-Folder-Launcher/releases/tag/v1.1.0-b2) and open a terminal in the folder containing `tools/`. Replace the placeholders with local paths. Keep the quotes and avoid links, network shares and `..`. Use `python3` on macOS or Linux if needed.
+Download and extract the [source ZIP](https://github.com/fjqzzs/NFS5-Android-Launcher/releases/download/v1.1.0-b2/NFS5-Launcher-v1.1.0-b2-Source.zip) and open a terminal in the folder containing `tools/`. Replace the placeholders with local paths. Keep the quotes and avoid links, network shares and `..`. Use `python3` on macOS or Linux if needed.
 
 **Check files only**　List missing, empty or unreadable items without running the game.
 
@@ -96,26 +120,12 @@ This command previews the launch. Append `--launch` when ready. Only the engine 
 
 </details>
 
-<a name="go-report"></a>
-
-## Check results
-
-| Item | What it means |
-| --- | --- |
-| Basic items `4/4` | Both files and both folders are present and nonempty. If something is missing, check whether you selected the parent folder. |
-| Evolution movies `0/4` | Look for `er1pc-av.mad` through `er4pc-av.mad` in `FEData/Movies/`. Missing movies do not fail the basic check. |
-| Language files | The report covers three text tables, 15 fonts and nine layouts. Each language uses a different subset. |
-| PC version · Android | The launcher compares the SHA-256 of `Porsche.exe` with known 3.0 and 3.5 samples and reads `version.txt` separately. Check your source if the fingerprint is unknown or the two disagree. |
-| Tracks and textures · Android | It checks 15 track files and counts nonempty PNGs in `texpack-local/`. A count cannot tell you whether a texture renders correctly. |
-
-The desktop `check_game.py` script covers the first three rows. Exit code `0` means the basic check passed, `1` indicates a folder problem and `2` indicates a usage error. The tools never download missing files.
-
 <a name="go-faq"></a>
 
 ## FAQ
 
 <details>
-<summary><strong>Why does the APK ship without a game engine?</strong></summary>
+<summary><strong>How is the launcher related to the Android port?</strong></summary>
 
 An earlier Android experiment used static recompilation. Even after we removed the cars, movies and textures, the native library contained logic translated from the PC game. We do not have permission to redistribute that code or those assets. The public launcher uses the operating system to call an app you already have. The repository and APK contain neither the game nor an engine.
 
@@ -126,16 +136,18 @@ An earlier Android experiment used static recompilation. Even after we removed t
 <details>
 <summary><strong>Does it add translations, HD textures or frame rate improvements?</strong></summary>
 
-The language switch changes the launcher interface. In-game languages, graphics, controller mappings and frame rates depend on the program running the game. The launcher includes no translations for the game, texture packs or performance patches.
+The launcher follows the system language and provides English and Chinese labels. In-game languages, graphics, controller mappings and frame rates depend on the program running the game. The launcher includes no translations for the game, texture packs or performance patches.
 
 The optional [local texture tools](docs/local-textures.en.md) require authorized source images, a local model and a compatible loader. The [English AI prompt](AI-TEXTURES.txt) asks for the game location first. The original Windows game does not read this external texture folder.
 
 </details>
 
 <details>
-<summary><strong>What has been tested? Can my saves change?</strong></summary>
+<summary><strong>Did the emulator and handheld run the same software?</strong></summary>
 
-A separate test receiver reached the main menu and played a replay on an Android 14 x86_64 emulator. That receiver is not distributed. One save and one replay changed in the working copy. The files we checked in the source folder stayed intact.
+A separate test receiver reached the main menu and played a replay on an Android 14 x86_64 emulator. That receiver is not distributed. On an Android 11 ARM64 handheld, the public APK passed the file checks, but Google Play Protect blocked installation of GameNative v1.4.2. We could not start the game on that device.
+
+On the emulator, one save and one replay changed in the working copy. The files we checked in the source folder stayed intact.
 
 The launcher uses temporary access to the selected folder. It requests no network or all-files permission and skips save contents. A test program verified Windows launch arguments and the working directory. Racing with the original desktop game or OpenUnleashed remains untested.
 
@@ -143,7 +155,9 @@ The launcher uses temporary access to the selected folder. It requests no networ
 
 ---
 
-[How it works](docs/about.md) · [Launch interfaces](docs/launch.md) · [Tests](docs/verification.md) · [Contributing](CONTRIBUTING.md) · [Report an issue](https://github.com/fjqzzs/NFS5-Game-Folder-Launcher/issues/new/choose) · [Security](SECURITY.md) · [Distribution notice](NOTICE.md)
+[How it works](docs/about.md) · [Launch interfaces](docs/launch.md) · [Build the APK](android/BUILD.md) · [Test results](docs/verification.md) · [Contributing](CONTRIBUTING.md) · [Report an issue](https://github.com/fjqzzs/NFS5-Android-Launcher/issues/new/choose) · [Security](SECURITY.md) · [Distribution notice](NOTICE.md)
+
+[Offline guide from the release](https://github.com/fjqzzs/NFS5-Android-Launcher/releases/download/v1.1.0-b2/NFS5-Launcher-v1.1.0-b2-Guide.html) · [SHA-256 checksums](https://github.com/fjqzzs/NFS5-Android-Launcher/releases/download/v1.1.0-b2/SHA256SUMS.txt). The guide uses the original name, Game Folder Launcher. See this page for the latest hardware results.
 
 Omit personal paths and game IDs from reports. Do not upload game files, saves, replays or keys.
 

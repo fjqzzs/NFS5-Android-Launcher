@@ -1,10 +1,12 @@
-# Game Folder Launcher
+# NFS5 Android Launcher · 项目介绍与技术路线
 
 [中文使用指南](../README.md) · [English user guide](../README.en.md) · [接口文档 / Integration](launch.md)
 
 ## 项目简介
 
-《极品飞车5：保时捷之旅》非官方启动器。检查自备的 PC 游戏文件，在 Android 和电脑上调用已安装的兼容程序。项目不含游戏本体或引擎。
+**《极品飞车5：保时捷之旅》Android 启动器**是非官方移植项目中可以公开提供的配套工具。你准备 PC 版游戏文件，启动器负责检查和发送启动请求，另行安装的运行程序负责执行游戏。仓库还提供可选的电脑工具。
+
+[1.1.0 b2 真机记录](verification.md)涵盖了在 ARM64 掌机上安装启动器和检查 PC 3.0 副本的过程。外部运行程序未能安装，比赛尚未验证。
 
 如果电脑上同时保留了两个版本，手机上又有一份副本，启动前常会遇到两个问题。选中的目录有没有缺文件？运行程序打开的会不会是另一份存档？本项目把目录检查和启动确认放在一起，让玩家先看清选了什么，再决定用哪个程序打开。
 
@@ -35,7 +37,9 @@
 
 ## Project overview
 
-Unofficial launcher for Need for Speed: Porsche Unleashed (Porsche 2000). Check your own PC game files and launch through a compatible app on Android or desktop. No game or engine included.
+**NFS5 Android Launcher** is the public companion to an unofficial Android port of *Need for Speed: Porsche Unleashed* (*Porsche 2000*). It checks your PC installation and sends a launch request. A separately installed app runs the game. Optional desktop tools are included.
+
+The [1.1.0 b2 hardware report](verification.md) covers installation and PC 3.0 file checks on an ARM64 handheld. Installation of the external app was blocked, so racing remains unverified.
 
 When you have two installations on a PC and another copy on a handheld, two questions matter before you start. Does this copy have the files you need? Will the runtime open the copy with the saves you intended to use? The launcher puts the file report and the choice of launch target in one place.
 

@@ -20,6 +20,24 @@ class DistributionTests(unittest.TestCase):
                 self.assertIn(f"/releases/tag/{tag})", text)
                 self.assertIn(f"NFS5-Launcher-{tag}.apk", text)
 
+                if path.startswith("README"):
+                    base = re.search(r"https://github\.com/[^/]+/[^/]+/releases/", text)
+                    self.assertIsNotNone(base)
+                    downloads = set(re.findall(r"https://github\.com/[^/]+/[^/]+/releases/download/[^)]+", text))
+                    filenames = {f"NFS5-Launcher-{tag}{suffix}" for suffix in (".apk", "-Guide.html", "-Source.zip")}
+                    filenames.add("SHA256SUMS.txt")
+                    self.assertEqual(downloads, {f"{base.group()}download/{tag}/{name}" for name in filenames})
+
+    def test_guides_match_android_labels(self):
+        for guide, resources in (("README.md", "values-zh"), ("README.en.md", "values")):
+            text = (ROOT / guide).read_text(encoding="utf-8")
+            labels = ET.parse(ROOT / "android/res" / resources / "strings.xml")
+            for key in ("app_name", "action", "again", "gn", "engine", "open", "keep", "forget"):
+                with self.subTest(guide=guide, label=key):
+                    value = labels.findtext(f"string[@name='{key}']")
+                    self.assertTrue(value)
+                    self.assertIn(f"**{value}**", text)
+
     def test_homepage_navigation(self):
         for name in ("README.md", "README.en.md"):
             text = (ROOT / name).read_text(encoding="utf-8")

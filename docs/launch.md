@@ -1,4 +1,4 @@
-# 启动接口 · Launch interfaces
+# NFS5 Android Launcher · 启动接口 / Launch interfaces
 
 [中文使用指南](../README.md) · [English user guide](../README.en.md) · [项目简介 / Overview](about.md)
 
@@ -9,6 +9,10 @@
 The launcher uses the [system folder picker](https://developer.android.com/training/data-storage/shared/documents-files) for temporary access. It does not persist the grant. Both launch paths require confirmation. Failure to reach a target shows an error without trying a different app.
 
 ### GameNative v1.4.2
+
+下表记录了已核对的接口。ARM64 掌机上安装 GameNative 时受到系统拦截。请先确认运行程序可以独立启动这份游戏。[测试范围](verification.md)
+
+The table describes the integration we checked against upstream code. System protection blocked GameNative installation on our ARM64 handheld. First confirm that the runtime can launch your copy on its own. [Test results](verification.md)
 
 适用于已在 [GameNative 标准版](https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.2)中配置的自定义游戏。用该副本的 `.gamenative` 文件核对编号。若程序已把文件移到其私有目录且没有可靠编号，请直接从 GameNative 游戏库启动。
 

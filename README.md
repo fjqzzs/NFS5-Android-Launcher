@@ -1,23 +1,33 @@
-# ![Game Folder Launcher · 游戏目录启动器](docs/launcher.svg)
+# ![《极品飞车5：保时捷之旅》Android 启动器 · NFS5 Android Launcher](docs/launcher.svg)
 
 <div align="center">
 
 **《极品飞车5：保时捷之旅》**<br>
-非官方启动器 · [下载 1.1.0 b2 预览版](https://github.com/fjqzzs/NFS5-Game-Folder-Launcher/releases/tag/v1.1.0-b2)
+Need for Speed: Porsche Unleashed<br>
+**非官方 Android 启动器**<br>
+[**下载 APK**](https://github.com/fjqzzs/NFS5-Android-Launcher/releases/download/v1.1.0-b2/NFS5-Launcher-v1.1.0-b2.apk) · [1.1.0 b2 预览版](https://github.com/fjqzzs/NFS5-Android-Launcher/releases/tag/v1.1.0-b2) · [校验文件](docs/verification.md)
 
 **简体中文** · [English](README.en.md)<br>
-[Android](#go-android) · [电脑端](#go-desktop) · [检查结果](#go-report) · [常见问题](#go-faq)
+[Android](#go-android) · [检查](#go-report) · [电脑](#go-desktop) · [问答](#go-faq)
 
 </div>
 
-检查 PC 游戏文件和四段生涯影片，再用本机程序启动游戏。单独检查文件无需安装引擎。
+本启动器来自《极品飞车5：保时捷之旅》（欧版名 *Porsche 2000*）的 Android 移植项目。用它识别 PC 版 3.0 和 3.5 的已知样本，检查赛道、语言文件和四段生涯影片，再选择程序启动游戏。
 
 > [!IMPORTANT]
-> **请自备游戏。** 在 Android 上玩还需另装能运行本作的程序。启动器只读取文件，运行游戏时可能改写存档和回放。**请先备份，再用副本操作。**
+> **只检查文件**，准备好 PC 版游戏副本和本页的 APK 即可。<br>
+> **想在 Android 上比赛**，还需要能运行本作的兼容程序。公开 APK 不含游戏和原生移植引擎。<br>
+> [**真机进度**](docs/verification.md)　ARM64 掌机已通过目录检查。外部运行程序安装受阻，尚未验证主菜单和比赛。
 
-## 快速开始
+<a name="go-android"></a>
 
-解压后，选择直接包含以下四项的目录。
+## Android 快速上手
+
+适用于 Android 8.0 及以上。先备份存档和回放，操作时使用独立副本。启动器只读检查，运行游戏的程序可能写入副本。
+
+### 1. 准备游戏目录
+
+将自己的 PC 版安装目录复制到设备上。请先解压，找到能同时看到以下四项的那一层。保留其余游戏文件。
 
 ```text
 游戏目录/
@@ -27,48 +37,62 @@
 └── GameData/
 ```
 
-<a name="go-android"></a>
+### 2. 安装并检查
 
-## Android
+1. 下载 [`NFS5-Launcher-v1.1.0-b2.apk`](https://github.com/fjqzzs/NFS5-Android-Launcher/releases/download/v1.1.0-b2/NFS5-Launcher-v1.1.0-b2.apk)，按[校验说明](docs/verification.md)核对后安装。桌面图标名称是 **游戏目录启动器** 或 **Game Folder Launcher**，随系统语言显示。
+2. 点 **选择游戏目录**，打开副本所在的文件夹，在系统选择器中点“使用此文件夹”并允许访问。部分掌机可用方向键选中目录，再按回车进入。
+3. 查看[检查结果](#go-report)。基础项不足 `4/4` 时，点 **重新选择目录**。达到 `4/4` 后会出现两个启动入口。只想找缺失文件的玩家到这里就可以了。
 
-**Android 8.0 及以上**　·　简体中文 / English　·　[从源码构建 APK](android/BUILD.md)
+### 3. 选择启动方式
 
-1. 从[发布页](https://github.com/fjqzzs/NFS5-Game-Folder-Launcher/releases/tag/v1.1.0-b2)下载 `NFS5-Launcher-v1.1.0-b2.apk`，按[校验说明](docs/verification.md)核对后安装。若只有源码 ZIP，请按上方说明构建并签名。
-2. 点 **选择游戏目录**，在系统文件选择器中确认游戏副本。基础项不足 `4/4` 时，点 **重新选择目录**。
-3. 查看[检查结果](#go-report)。要玩游戏，按已安装的运行程序选择下方入口。
+**已经在用 GameNative**　先在 [GameNative 标准版](https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.2) 中添加自定义游戏，选择副本里的 `Porsche.exe`，确认从它的游戏库能直接运行。若导入时文件移动了，请重新选择导入后的目录。
 
-### 用 GameNative 启动
+回到启动器，点 **用 GameNative 启动**，核对本机游戏编号，点 **启动**。GameNative 按游戏库编号打开游戏。换目录后请再次核对编号。
 
-在 [GameNative 标准版](https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.2) 中添加自定义游戏，选定副本的 `Porsche.exe`。先确认它能在 GameNative 中独立运行。若导入时文件被移动，请在启动器里重新选择导入后的副本。
-
-点 **用 GameNative 启动**，核对本机游戏编号，点 **启动**。启动器只发送编号和游戏类别。GameNative 按自己的游戏库记录打开游戏。
+**已经有其他兼容程序**　点 **其他兼容程序**。列表里只会出现支持本项目 [OPEN_GAME 接口](docs/launch.md) 的应用。确认接收程序和副本后再发送目录位置。
 
 <details>
-<summary><strong>找不到游戏编号、打开了另一份游戏，或想记住编号？</strong></summary>
+<summary><strong>没装 GameNative 也弹出编号框，应该填什么？</strong></summary>
 
-- 从当前副本的 `.gamenative` 文件核对 `appId`。启动器会尝试预填，也可以手填已确认的编号。请勿填入 Steam 编号或游戏版本号。
-- 复制或重新导入游戏后，编号可能改变。选目录不会改变 GameNative 的游戏库设置。无法确认编号时，请直接从 GameNative 的游戏库启动。
-- 勾选 **在这台设备上记住编号**，下次打开启动器即可在首页确认启动。需要换副本时，在首页点 **清除已记住的编号**。
+- 没有已导入的游戏时请取消。此版本会先询问编号，点启动后才检查能否打开 GameNative。请勿猜编号、填 Steam 编号或填 PC 版本号。
+- 导入后，用对应副本中 `.gamenative` 的 `appId` 核对预填值，也可手填已确认的编号。无法确认时直接从 GameNative 游戏库启动。
+- 勾选 **在这台设备上记住编号** 后，下次可在首页确认启动。换副本前点 **清除已记住的编号**。记住的只有编号。
+- 如果系统阻止安装运行程序，请保留系统保护。你仍可使用文件检查功能。
 
 </details>
 
 <details>
-<summary><strong>使用其他兼容程序</strong></summary>
+<summary><strong>为什么列表里没有能启动游戏的应用？</strong></summary>
 
-点 **其他兼容程序**，选择可信的接收程序并确认发送目录位置。只有支持 [OPEN_GAME v1](docs/launch.md) 的程序才会出现。接收程序需要自行取得文件访问权。启动前请在接收程序中确认所选副本。
+`OPEN_GAME` 是本项目定义的可选接口。已安装的 Windows 兼容程序可能没有实现它。接收程序也需要自己取得目录访问权。
+
+如果两个入口都不可用，当前设备只能完成文件检查。请先确认外部程序能独立运行这份游戏。若能独立运行却无法从启动器打开，请按[反馈指南](CONTRIBUTING.md)报告。
 
 </details>
 
-> [!NOTE]
-> 我们已核对 GameNative v1.4.2 的接口，尚未在 ARM 真机上用它验证本作。模拟器中的主菜单和回放测试使用了独立测试接收程序。
+<a name="go-report"></a>
+
+## 检查结果
+
+`4/4` 只说明检查的四项齐全。赛道、影片和语言文件分别统计，游戏是否能启动还要实际运行验证。
+
+| 项目 | 怎么看 |
+| --- | --- |
+| 基础项 `4/4` | 两个文件和两个目录均非空。缺项时先检查是否多选了一级父目录。 |
+| 生涯影片 · Evolution | 在 `FEData/Movies/` 查找 `er1pc-av.mad` 到 `er4pc-av.mad`。缺片时请从自有介质补齐。 |
+| 语言资源 | 核对 3 个文本表、15 份字体和 9 份布局。不同语言需要的文件不同。 |
+| PC 版本 · Android | 将 `Porsche.exe` 的 SHA-256 与已记录的 3.0、3.5 样本比对，另读 `version.txt`。未识别或标签冲突时请核对来源。 |
+| 赛道与贴图 · Android | 检查 15 个主赛道文件，统计 `texpack-local/` 中的非空 PNG。数量无法说明渲染效果。 |
+
+电脑端 `check_game.py` 检查前三项。退出码 `0` 表示基础项通过，`1` 表示目录有问题，`2` 表示用法错误。工具不会下载缺失文件。
 
 <a name="go-desktop"></a>
 
-## 电脑端
+## 可选的电脑工具
 
 **Python 3.10 及以上**　·　Windows / Linux / macOS
 
-从[发布页](https://github.com/fjqzzs/NFS5-Game-Folder-Launcher/releases/tag/v1.1.0-b2)下载并解压源码，在包含 `tools/` 的目录打开终端。用自己的本地路径替换引号内的文字，保留引号。请避开链接、网络共享和 `..`。macOS 和 Linux 上可用 `python3`。
+下载并解压[源码 ZIP](https://github.com/fjqzzs/NFS5-Android-Launcher/releases/download/v1.1.0-b2/NFS5-Launcher-v1.1.0-b2-Source.zip)，在包含 `tools/` 的目录打开终端。用自己的本地路径替换引号内的文字，保留引号。请避开链接、网络共享和 `..`。macOS 和 Linux 上可用 `python3`。
 
 **只检查文件**　列出缺失、为空或无法读取的项目，不启动游戏。
 
@@ -96,26 +120,12 @@ python -B tools/launch_game.py "游戏目录" --engine "引擎可执行文件的
 
 </details>
 
-<a name="go-report"></a>
-
-## 检查结果
-
-| 项目 | 怎么看 |
-| --- | --- |
-| 基础项 `4/4` | 两个文件和两个目录均非空。缺项时先检查是否多选了一级父目录。 |
-| 生涯影片 `0/4` | 在 `FEData/Movies/` 查找 `er1pc-av.mad` 到 `er4pc-av.mad`。影片缺失不影响基础项通过。 |
-| 语言资源 | 核对 3 个文本表、15 份字体和 9 份布局。不同语言需要的文件不同。 |
-| PC 版本 · Android | 将 `Porsche.exe` 的 SHA-256 与已记录的 3.0、3.5 样本比对，另读 `version.txt`。未识别或标签冲突时请核对来源。 |
-| 赛道与贴图 · Android | 检查 15 个主赛道文件，统计 `texpack-local/` 中的非空 PNG。数量无法说明渲染效果。 |
-
-电脑端 `check_game.py` 检查前三项。退出码 `0` 表示基础项通过，`1` 表示目录有问题，`2` 表示用法错误。工具不会下载缺失文件。
-
 <a name="go-faq"></a>
 
 ## 常见问题
 
 <details>
-<summary><strong>为什么不把游戏引擎一起放进 APK？</strong></summary>
+<summary><strong>为什么叫移植项目的启动器？原生引擎在哪里？</strong></summary>
 
 早期 Android 移植实验采用静态重编译。删掉车辆、影片和贴图后，原生库里依然包含从 PC 游戏转换的程序逻辑。我们没有获得分发这些代码和素材的许可。公开版改为通过系统接口调用玩家已有的程序。仓库和 APK 均不含原游戏或引擎。
 
@@ -126,16 +136,16 @@ python -B tools/launch_game.py "游戏目录" --engine "引擎可执行文件的
 <details>
 <summary><strong>游戏内有汉化、高清贴图和帧率优化吗？</strong></summary>
 
-中英文切换只涉及启动器界面。游戏内的语言、画质、手柄映射和帧率由实际运行程序决定。启动器不附带汉化、贴图包或性能补丁。
+启动器界面跟随系统语言，提供中文和英文。游戏内的语言、画质、手柄映射和帧率由实际运行程序决定。启动器不附带汉化、贴图包或性能补丁。
 
 可选的[本地贴图工具](docs/local-textures.zh-CN.md)需要有权处理的原始图页、本地模型，以及支持相应格式的加载器。[英文 AI 提示词](AI-TEXTURES.txt)会先询问游戏位置。Windows 原版不读取这个外置贴图目录。
 
 </details>
 
 <details>
-<summary><strong>哪些功能实际跑过？会修改我的存档吗？</strong></summary>
+<summary><strong>模拟器能进入主菜单，真机也能玩吗？</strong></summary>
 
-Android 14 x86_64 模拟器通过独立测试接收程序进入主菜单并播放了回放。该程序没有随包分发。测试中工作副本的一个存档和一个回放文件发生变化，来源目录里核对过的文件保持不变。
+两次测试使用的运行程序不同。Android 14 x86_64 模拟器通过独立测试接收程序进入主菜单并播放了回放。该程序没有随包分发。Android 11 ARM64 掌机安装本页的 APK 并完成检查后，Google Play 保护机制拦截了 GameNative v1.4.2 的安装。这次未能进入游戏。模拟器测试中，工作副本的一个存档和一个回放文件发生变化，来源目录里核对过的文件保持不变。
 
 启动器只临时读取所选目录，不申请联网或全盘访问权限，不读取存档内容。Windows 的调用参数和工作目录用测试程序验证过，未用桌面原版或 OpenUnleashed 实际跑比赛。
 
@@ -143,7 +153,9 @@ Android 14 x86_64 模拟器通过独立测试接收程序进入主菜单并播�
 
 ---
 
-[技术路线](docs/about.md) · [启动接口](docs/launch.md) · [测试](docs/verification.md) · [反馈指南](CONTRIBUTING.md) · [报告问题](https://github.com/fjqzzs/NFS5-Game-Folder-Launcher/issues/new/choose) · [安全反馈](SECURITY.md) · [发布范围](NOTICE.md)
+[技术路线](docs/about.md) · [启动接口](docs/launch.md) · [构建 APK](android/BUILD.md) · [实测与校验](docs/verification.md) · [反馈指南](CONTRIBUTING.md) · [报告问题](https://github.com/fjqzzs/NFS5-Android-Launcher/issues/new/choose) · [安全反馈](SECURITY.md) · [发布范围](NOTICE.md)
+
+[下载发布时的离线手册](https://github.com/fjqzzs/NFS5-Android-Launcher/releases/download/v1.1.0-b2/NFS5-Launcher-v1.1.0-b2-Guide.html) · [SHA-256 清单](https://github.com/fjqzzs/NFS5-Android-Launcher/releases/download/v1.1.0-b2/SHA256SUMS.txt)。手册沿用原名 Game Folder Launcher，最新真机进度见本页。
 
 反馈时请隐去个人路径和游戏编号，勿附游戏文件、存档、回放或密钥。
 

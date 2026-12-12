@@ -1,12 +1,12 @@
-# 测试范围 · Verification
+# NFS5 Android Launcher · 下载校验与实测 / Verification
 
 [中文首页](../README.md) · [English overview](../README.en.md) · [Android build](../android/BUILD.md)
 
 ## 核对下载文件 · Verify downloads
 
-在[预览版发布页](https://github.com/fjqzzs/NFS5-Game-Folder-Launcher/releases/tag/v1.1.0-b2)下载所需文件和 `SHA256SUMS.txt`。用下列任一命令检查 APK。校验不符时请勿安装。Windows 请在下载目录运行 PowerShell，macOS 请用 `shasum -a 256` 替换 `sha256sum`。
+在[预览版发布页](https://github.com/fjqzzs/NFS5-Android-Launcher/releases/tag/v1.1.0-b2)下载所需文件和 `SHA256SUMS.txt`。用下列任一命令检查 APK。校验不符时请勿安装。Windows 请在下载目录运行 PowerShell，macOS 请用 `shasum -a 256` 替换 `sha256sum`。
 
-Download the files you need and `SHA256SUMS.txt` from the [preview release](https://github.com/fjqzzs/NFS5-Game-Folder-Launcher/releases/tag/v1.1.0-b2). In the download directory, run the appropriate command below. On macOS, use `shasum -a 256` in place of `sha256sum`. Stop if the digest differs from the published value.
+Download the files you need and `SHA256SUMS.txt` from the [preview release](https://github.com/fjqzzs/NFS5-Android-Launcher/releases/tag/v1.1.0-b2). In the download directory, run the appropriate command below. On macOS, use `shasum -a 256` in place of `sha256sum`. Stop if the digest differs from the published value.
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath .\NFS5-Launcher-v1.1.0-b2.apk
@@ -29,11 +29,37 @@ With Android SDK Build-Tools on your path, verify the APK signature and compare 
 apksigner verify --verbose --print-certs NFS5-Launcher-v1.1.0-b2.apk
 ```
 
+## ARM64 真机与模拟器 · Device results
+
+**测试对象**　从 GitHub 下载的 1.1.0 b2 签名 APK。真机测试使用自有 PC 3.0 的独立副本，含完整四段生涯影片，初始存档目录为空。测试没有替换原有安装和存档。
+
+**Test setup**　The hardware test used the signed 1.1.0 b2 APK from GitHub and an isolated copy of PC 3.0 with all four Evolution movies and an empty save folder. Existing installations and saves stayed separate.
+
+| 环境 / Environment | 已验证 / Observed | 尚未验证 / Open questions |
+| --- | --- | --- |
+| AYANEO · Android 11 · ARM64 | 启动器安装成功，选择目录并识别 PC 3.0。<br>The launcher installed, read the folder and identified PC 3.0. | 主菜单、比赛、操控、声音和帧率。<br>Menu, races, controls, audio and frame rate. |
+| Android 14 · x86_64 模拟器 / Emulator | 独立测试程序进入主菜单并播放回放。<br>A separate test receiver reached the menu and played a replay. | 该程序未分发。这次测试无法验证 GameNative 或真机比赛。<br>The receiver is private. This run did not test GameNative or racing on hardware. |
+| 电脑工具 / Desktop tools | 用测试程序核对参数、工作目录和环境变量。<br>Test fixtures verified arguments, working directory and environment. | Windows 原版和 OpenUnleashed 的实际比赛。<br>Racing with the Windows original or OpenUnleashed. |
+
+**掌机文件结果 / Handheld file report**
+
+| 基础项 / Basics | 赛道 / Tracks | 生涯影片 / Movies | 文本表 / Tables | 字体 / Fonts | 布局 / Layouts |
+| --- | --- | --- | --- | --- | --- |
+| 4/4 | 15/15 | 4/4 | 3/3 | 15/15 | 9/9 |
+
+这台掌机上，Google Play 保护机制阻止了 **GameNative 标准版 v1.4.2** 的安装。设备上也没有支持 `OPEN_GAME` 的应用。测试止于选择运行程序，未进入游戏。请保留系统保护。`3.5` 是检查器能比对的另一个样本，本次真机使用的是 `3.0`。
+
+On this handheld, Google Play Protect blocked installation of **GameNative standard v1.4.2**. No installed app handled `OPEN_GAME`. The test stopped before the game could run. Keep system protections enabled. The inspector also recognizes a known `3.5` sample. This hardware test used `3.0`.
+
+模拟器测试中，工作副本有一个存档和一个回放发生变化，来源目录中已核对的文件保持不变。请备份后使用独立副本。反馈时请分别说明能否打开运行程序、看到菜单、进入赛道并控制车辆。
+
+On the emulator, one save and one replay changed in the working copy. The source files we checked stayed intact. Make a backup and use a separate copy. When reporting results, distinguish opening the runtime, reaching the menu, loading a track and controlling the car.
+
 ## 自动构建 · Continuous integration
 
-[GitHub Actions](https://github.com/fjqzzs/NFS5-Game-Folder-Launcher/actions/workflows/checks.yml) 在全新检出目录里运行 Python 测试、Java 目录检查测试，并构建未签名的 APK。测试采用模拟目录，不读取玩家文件。签名和真机兼容性验证另行进行。
+[GitHub Actions](https://github.com/fjqzzs/NFS5-Android-Launcher/actions/workflows/checks.yml) 在全新检出目录里运行 Python 测试、Java 目录检查测试，并构建未签名的 APK。测试采用模拟目录，不读取玩家文件。签名和真机兼容性验证另行进行。
 
-[GitHub Actions](https://github.com/fjqzzs/NFS5-Game-Folder-Launcher/actions/workflows/checks.yml) runs Python tests, exercises the Java inspector on synthetic input and builds an unsigned APK from a clean checkout. Signing and testing on physical devices are separate steps.
+[GitHub Actions](https://github.com/fjqzzs/NFS5-Android-Launcher/actions/workflows/checks.yml) runs Python tests, exercises the Java inspector on synthetic input and builds an unsigned APK from a clean checkout. Signing and testing on physical devices are separate steps.
 
 ## Python
 
