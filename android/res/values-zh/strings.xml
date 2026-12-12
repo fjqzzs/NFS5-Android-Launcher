@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">游戏目录启动器</string>
+    <string name="label">PC 游戏  /  ANDROID</string>
+    <string name="title">检查并启动</string>
+    <string name="hint">选择包含 Porsche.exe、install.txt、GameData 和 FEData 的电脑游戏副本。启动需另装运行环境。</string>
+    <string name="action">选择游戏目录</string>
+    <string name="again">重新选择目录</string>
+    <string name="busy">正在检查文件…</string>
+    <string name="privacy">只读检查  ·  无需联网  ·  不上传文件</string>
+    <string name="fail">无法读取目录。请检查访问权限，选择本地副本，并排除大小写重名的文件。</string>
+    <string name="cancel">已取消选择，文件未改动。</string>
+    <string name="complete">四个基础项齐全</string>
+    <string name="incomplete">请检查所选目录层级</string>
+    <string name="unmatched">未识别</string>
+    <string name="mismatch">版本标签与游戏程序的指纹不一致。</string>
+    <string name="sample">PC 程序版本</string>
+    <string name="tag">版本标签</string>
+    <string name="basics">基础项</string>
+    <string name="tracks">主赛道文件</string>
+    <string name="movies">生涯影片</string>
+    <string name="tables">语言表</string>
+    <string name="fonts">字体文件</string>
+    <string name="layouts">菜单布局</string>
+    <string name="pages">本地贴图 PNG</string>
+    <string name="details">仅游戏程序经过指纹比对。其余文件按数量检查，无法据此确认游戏能否运行。影片和本地贴图均为可选项。</string>
+    <string name="gn">用 GameNative 启动</string>
+    <string name="gn_note">请使用独立副本。在 GameNative 中先添加自定义游戏，选定 Porsche.exe。核对该副本 .gamenative 文件中的 appId。只发送编号和自定义游戏类别。运行环境可能移动文件或写入存档。</string>
+    <string name="keep">在这台设备上记住编号</string>
+    <string name="id_hint">自定义游戏编号（appId）</string>
+    <string name="bad_id">请输入 1 到 2147483647 之间的整数。</string>
+    <string name="open">启动</string>
+    <string name="no_gn">找不到可接收请求的 GameNative 标准版。请先安装并在其中配置自己的游戏副本。</string>
+    <string name="resume">GameNative  ·  已记住编号 %1$s</string>
+    <string name="forget">清除已记住的编号</string>
+    <string name="engine">其他兼容程序</string>
+    <string name="runtime">请在接收程序中核对游戏副本。目录访问和存档由接收程序管理。</string>
+    <string name="trust">版本未确认。请只启动自己信任的副本。</string>
+    <string name="pick_engine">选择可信的接收程序</string>
+    <string name="confirm">发送目录位置？</string>
+    <string name="reference">将向 %1$s 发送目录标识，其中可能包含文件夹名称。不会授予读写权限，接收程序需要自行获得访问权。</string>
+    <string name="no_engine">没有安装支持 OPEN_GAME 接口的程序。安卓运行电脑游戏需要兼容环境。使用 GameNative 请点专用按钮。</string>
+</resources>

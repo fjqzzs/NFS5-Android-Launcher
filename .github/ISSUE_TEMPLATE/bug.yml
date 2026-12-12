@@ -1,0 +1,46 @@
+name: "工具问题 / Tool report"
+description: "报告可复现的问题，也可以指出文档错误。 Report a reproducible issue or documentation error."
+title: "[Tool] "
+body:
+  - type: markdown
+    attributes:
+      value: "请只提交文字，隐藏个人信息。 Text only. Remove personal paths, logs and identifiers."
+  - type: dropdown
+    id: component
+    attributes:
+      label: "涉及的部分 / Component"
+      options:
+        - "游戏目录检查 / Folder checker"
+        - "电脑启动 / Desktop launch"
+        - "本地贴图 / Local textures"
+        - "Android 启动器 / Android launcher"
+        - "文档 / Documentation"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "系统和版本 / OS and versions"
+      description: "如适用，附上提交号和 Python、JDK 或 SDK 版本。 Include the commit and tool version if known."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: "复现步骤 / Steps"
+      description: "请用模拟数据或相对文件名举例。 Use synthetic data or relative filenames."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "预期与实际结果 / Expected and observed results"
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "内容检查 / Privacy"
+      options:
+        - label: "我未附带游戏文件、存档、回放、APK、密钥、日志或私人信息。 I have omitted game files, saves, replays, APKs, credentials, logs and personal data."
+          required: true

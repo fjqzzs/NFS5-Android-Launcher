@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Game Folder Launcher</string>
+    <string name="label">PC GAMES  /  ANDROID</string>
+    <string name="title">Check &amp; launch</string>
+    <string name="hint">Choose your PC game folder with Porsche.exe, install.txt, GameData and FEData. You need a separate runtime.</string>
+    <string name="action">Choose game folder</string>
+    <string name="again">Choose another folder</string>
+    <string name="busy">Checking files…</string>
+    <string name="privacy">Local check  ·  No uploads  ·  Read only</string>
+    <string name="fail">Could not read this folder. Check access and try a local copy with unique file names.</string>
+    <string name="cancel">Selection cancelled. No files were changed.</string>
+    <string name="complete">All four basics found</string>
+    <string name="incomplete">Check the folder level</string>
+    <string name="unmatched">Unknown</string>
+    <string name="mismatch">The version label differs from the executable fingerprint.</string>
+    <string name="sample">PC executable</string>
+    <string name="tag">Version label</string>
+    <string name="basics">Basic items</string>
+    <string name="tracks">Track files</string>
+    <string name="movies">Evolution movies</string>
+    <string name="tables">Text tables</string>
+    <string name="fonts">Font files</string>
+    <string name="layouts">Menu layouts</string>
+    <string name="pages">Local texture PNGs</string>
+    <string name="details">Only the executable is fingerprinted. File counts cannot confirm that a game will run. Movies and local textures are optional.</string>
+    <string name="gn">Launch with GameNative</string>
+    <string name="gn_note">Use a separate copy. Add it to GameNative as a custom game and select Porsche.exe there. Verify the appId in its .gamenative file. Only this number and the custom game category are sent. The runtime can move files or write saves.</string>
+    <string name="keep">Remember this number on this device</string>
+    <string name="id_hint">Custom game ID (appId)</string>
+    <string name="bad_id">Enter a number from 1 to 2147483647.</string>
+    <string name="open">Launch</string>
+    <string name="no_gn">GameNative is missing or cannot accept this request. Install the standard app and configure your own copy there.</string>
+    <string name="resume">GameNative  ·  Saved ID %1$s</string>
+    <string name="forget">Forget saved ID</string>
+    <string name="engine">Other compatible apps</string>
+    <string name="runtime">Check the selected copy in the other app before playing. That app manages access and saves.</string>
+    <string name="trust">Unverified version. Launch only a copy you trust.</string>
+    <string name="pick_engine">Choose a trusted app</string>
+    <string name="confirm">Share the folder location?</string>
+    <string name="reference">%1$s will receive the folder URI, which can include folder names. It must already have its own file access. No permissions are granted.</string>
+    <string name="no_engine">No installed app supports the OPEN_GAME interface. A Windows executable needs a runtime. For GameNative, use the dedicated button.</string>
+</resources>

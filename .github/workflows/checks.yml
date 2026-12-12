@@ -1,0 +1,33 @@
+name: Standalone checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run the standard-library checks without optional dependencies
+        run: python3 -B -S -m unittest discover -s tests -v
+      - name: Run all image checks with Pillow
+        run: |
+          python3 -m venv "$RUNNER_TEMP/tools-venv"
+          py="$RUNNER_TEMP/tools-venv/bin/python"
+          "$py" -m pip install --disable-pip-version-check --only-binary=:all: Pillow==12.2.0
+          "$py" -B -c 'from PIL import Image, PngImagePlugin'
+          "$py" -B -m unittest discover -s tests -v
+      - name: Test folder inspection with synthetic data
+        run: |
+          mkdir "$RUNNER_TEMP/inspector"
+          javac --release 8 -encoding UTF-8 -d "$RUNNER_TEMP/inspector" android/src/org/nfs5tools/datacheck/Inspector.java android/tests/InspectorTest.java
+          java -cp "$RUNNER_TEMP/inspector" org.nfs5tools.datacheck.InspectorTest
+      - name: Build and inspect the unsigned launcher APK
+        run: python3 -B android/build.py --output "$RUNNER_TEMP/launcher-build"
