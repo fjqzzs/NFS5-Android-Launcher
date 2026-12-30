@@ -1,0 +1,98 @@
+《极品飞车5：保时捷之旅》Android GitHub 版（v1.2.6-b34，多国语言）安装指南
+================================================================
+
+一、本压缩包包含什么
+--------------------
+1. NFS5-Android-v1.2.6-b34-arm64-v8a.apk  —— 手机 / 掌机安装版（Android 8.0+）
+2. NFS5-Android-v1.2.6-b34-x86_64.apk     —— 安卓模拟器版
+3. NFS5-HD-Texpack-Optional.zip           —— 可选重绘高清贴图包（1,652 张 PNG，约 199.6 MB）
+4. README.md / README.en.md               —— 中英文说明
+5. SHA256SUMS.txt                         —— 文件校验值
+
+注意：本包不包含任何 EA 原版游戏文件、存档或垃圾残留。请自备合法拥有的 PC 完整版游戏数据。
+（合规提示：APK 内原生库由 Porsche.exe 静态重编译而来，超分 PNG 源自原版贴图；公开分发前请留意版权合规。）
+
+
+二、安装步骤（最简 4 步）
+--------------------------
+第 1 步：安装 APK
+- 手机 / 掌机安装：NFS5-Android-v1.2.6-b34-arm64-v8a.apk
+- 模拟器安装：NFS5-Android-v1.2.6-b34-x86_64.apk
+
+第 2 步：把原版游戏数据放入默认目录
+- 复制你自己的 PC 版《极品飞车5：保时捷之旅》安装目录到手机内部存储根部：
+  /sdcard/NFS5/
+- App 启动后会自动识别读取 /sdcard/NFS5/（无需手动选择；若放在别的位置，也可点「选择文件夹」）。
+
+第 3 步：（可选）安装重绘高清贴图包
+- 把 NFS5-HD-Texpack-Optional.zip 解压到 /sdcard/NFS5/ 下，确保最终路径为：
+  /sdcard/NFS5/texpack-local/*.png
+  （覆盖 normandie / montecarlo / pyrenees / cotedazur 赛道及多款车型，启动器自动启用。）
+
+第 4 步：授权并启动
+- 打开 App，Android 11+ 按提示开启「所有文件访问权限」。
+- 顶部选择语言：内置 16 种语言支持，即使原版 PC 游戏是英文版也能直接切换：
+  * 7 种原版西方语言：英文(en)、法文(fr)、德文(de)、意大利文(it)、西班牙文(es)、瑞典文(sv)、葡萄牙文(pt)
+  * 9 种内置本地化语言：简体中文(zh-CN)、繁体中文(zh-TW)、日语(ja)、韩语(ko)、俄语(ru)、泰语(th)、印地语(hi)、阿拉伯语(ar)、希伯来语(he)
+  （全部在 App 私域缓存生成，不改写你的原版游戏文件；已同时兼容 PC 3.0 的 80 车版与零售 3.5 的 84 车版 festrings.loc。）
+- 确认游戏目录为 /sdcard/NFS5，选择画质/分辨率/转向方式，点击「保存并启动」。
+
+
+三、完整版目录结构与缺失补齐对照表
+----------------------------------
+App 内置完整版资源检测：启动时如发现是精简版/缺件，会弹窗列出具体缺失项和目标路径，
+提供「补齐指南」（跳到游戏数据管理页）、「仍要启动」（不卡死，先玩起来）和「取消」。
+完整版不会弹窗打扰，直接启动。
+
+/sdcard/NFS5/
+├── Porsche.exe          [必需] 兼容的 PC 解包版主程序（SHA-256 见下文）
+├── install.txt          [必需]
+├── version.txt          [必需]
+├── fe.txt               [必需]
+├── FEData/
+│   ├── Art/  Controls/  Data/  Factory/  Layouts/  Locale/  Models/  Showcase/  TrackArt/
+│   ├── Chron/           [完整版 182 张 .fsh] 缺图 → 把原版 FEData/Chron/*.fsh 放入此目录
+│   └── Movies/          [完整版 12 个 .mad]  缺片 → 把以下文件放入此目录：
+│       ├── EArts-av.mad, inPC-av.mad（片头动画）
+│       ├── er1pc-av.mad, er2pc-av.mad, er3pc-av.mad, er4pc-av.mad（4 段生涯时代动画）
+│       └── ch1.mad ~ ch6.mad（6 段编年史纪录片）
+├── GameData/
+│   ├── CarModel/        [完整版含 4 台附加车] 缺车 → 放入 928* / 959* / gt2* / gt3* 模型与贴图
+│   ├── DashHud/  Render/  Simulation/  Sounds/  Speech/  Track/
+│   └── Music/
+│       └── zzzymus.viv  [完整版 BGM，28 首，约 112 MB]
+│                        ★ 重要：文件夹名必须是 Music，不是旧精简版残留的 Music1！
+└── texpack-local/       [可选] 解压 NFS5-HD-Texpack-Optional.zip 得到的 1,652 张 PNG
+
+
+四、支持的 Porsche.exe 版本（SHA-256）
+--------------------------------------
+- PC 3.5 解包版：d1e6e662e3bd2c12929c0eec8f74dbb5c2447988afd2ab83b9f8eab6b29ab8e
+- PC 3.0 解包版：493e8b07acba0dc5486b10fe201418b50fb68425ecfe0189ea8cb315cbae2d96
+
+注：部分光盘加密/加壳版 exe 哈希与以上不同，启动器会提示校验未通过。
+
+
+五、常见问题
+------------
+Q1: 放了 zzzymus.viv 还是没 BGM，或菜单有 BGM 但比赛里只有引擎声？
+A1: (1) 检查路径是不是 /sdcard/NFS5/GameData/Music/zzzymus.viv（目录名必须是 Music，不是 Music1/）。
+    (2) v1.2.6-b34 启动时会自动检测并修复旧精简版存档里空的比赛播放列表（CDPlayer 曲目数 0 →
+        按 zzzymus.viv 实际 game* 曲目数补齐，完整版为 14 首）；每个存档只自动补一次，不会覆盖
+        你之后手动调整的播放列表。
+    (3) 同时确认游戏内 选项 → 音频 中「音乐」音量 > 0%、手机媒体音量未静音。
+
+Q2: 精简版没有 BGM/视频/编年史能玩吗？
+A2: 可以。启动提示点「仍要启动」即可照常比赛；以后补齐文件会自动识别，不用重装 APK。
+
+Q3: 升级 APK 会丢存档吗？
+A3: 同签名直接覆盖安装即可，不会覆盖 /sdcard/NFS5/SaveData/。
+
+Q4: 推荐画质与操控设置？
+A4: 手机建议 1280×960 或更高、32 位色深、高清/极致档。转向方式提供 5 种：
+    左右按键、触屏方向盘、横向滑杆、虚拟摇杆、体感方向盘（推荐单侧 45° + 标准回正）。
+
+Q5: 放入完整版 .mad 视频后，开场动画能正常显示和跳过吗？
+A5: v1.2.5-b33 已修复过场动画黑屏、块状缺角和点击无法跳过的问题（切至 D3D7 贴图路径并修正
+    drawquad 绕向）。播放时轻点屏幕即可逐段跳过进入主菜单；如不想每次看片头，也可在 FE.TXT
+    中设置 nointromovies=1。

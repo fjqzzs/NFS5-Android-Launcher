@@ -1,3 +1,11 @@
+> [!NOTE]
+> **最新版本：`v1.2.6-b34`（多国语言版）** — 前往 [v1.2.6-b34 Release 页面](https://github.com/fjqzzs/NFS5-Android-Launcher/releases/tag/v1.2.6-b34) 下载双架构 APK（`arm64-v8a` / `x86_64`）、可选高清贴图包 `NFS5-HD-Texpack-Optional.zip`、`SHA256SUMS.txt` 与 `INSTALL-GUIDE-zh-CN.txt`（详见仓库根目录 [安装指南.txt](安装指南.txt)）。
+> - `v1.2.6-b34`：新增 `MusicPlaylistRepair`，自动解析 `GameData/Music/zzzymus.viv` 并修复旧存档中 `CDPlayer` 曲目数为 `0` 的空比赛 BGM 播放列表（完整版 14 首）。
+> - `v1.2.5-b33`：修复 `.mad` 过场动画黑屏、缺角与点击无法跳过（切至 D3D7 贴图路径并修正 `t_drawquad` 绕向）。
+> - `v1.2.3-b31`：内置 16 种语言支持（含 9 种本地化包），兼容零售 3.5 `84 cars` `festrings.loc`。
+> - `v1.2.2-b30`：自动识别 `/sdcard/NFS5` 并检测完整版 BGM / 12 段视频 / 182 张编年史 / 4 台附加车与可选高清贴图。
+> - 提醒：`v1.2.6-b34` APK 含静态重编译原生库 `libporsche_hle.so`（签名 `c743260d...147e9`），高清贴图包源自原版超分，均不含 EA 原版游戏文件；下方保留 `v1.1.0-b2` 纯目录检查启动器说明与工具。
+
 # ![《极品飞车5：保时捷之旅》Android 启动器 · NFS5 Android Launcher](docs/launcher.svg)
 
 <div align="center">
