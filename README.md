@@ -1,10 +1,10 @@
 > [!NOTE]
-> **最新版本：`v1.2.6-b34`（多国语言版）** — 前往 [v1.2.6-b34 Release 页面](https://github.com/fjqzzs/NFS5-Android-Launcher/releases/tag/v1.2.6-b34) 下载双架构 APK（`arm64-v8a` / `x86_64`）、可选高清贴图包 `NFS5-HD-Texpack-Optional.zip`、`SHA256SUMS.txt` 与 `INSTALL-GUIDE-zh-CN.txt`（详见仓库根目录 [安装指南.txt](安装指南.txt)）。
-> - `v1.2.6-b34`：新增 `MusicPlaylistRepair`，自动解析 `GameData/Music/zzzymus.viv` 并修复旧存档中 `CDPlayer` 曲目数为 `0` 的空比赛 BGM 播放列表（完整版 14 首）。
-> - `v1.2.5-b33`：修复 `.mad` 过场动画黑屏、缺角与点击无法跳过（切至 D3D7 贴图路径并修正 `t_drawquad` 绕向）。
-> - `v1.2.3-b31`：内置 16 种语言支持（含 9 种本地化包），兼容零售 3.5 `84 cars` `festrings.loc`。
-> - `v1.2.2-b30`：自动识别 `/sdcard/NFS5` 并检测完整版 BGM / 12 段视频 / 182 张编年史 / 4 台附加车与可选高清贴图。
-> - 提醒：`v1.2.6-b34` APK 含静态重编译原生库 `libporsche_hle.so`（签名 `c743260d...147e9`），高清贴图包源自原版超分，均不含 EA 原版游戏文件；下方保留 `v1.1.0-b2` 纯目录检查启动器说明与工具。
+> **最新版本：`v1.3.5-b40`（多国语言版）** — 前往 [v1.3.5-b40 Release 页面](https://github.com/fjqzzs/NFS5-Android-Launcher/releases/tag/v1.3.5-b40) 下载双架构 APK（`arm64-v8a` / `x86_64`）、可选高清贴图包 `NFS5-HD-Texpack-Optional.zip`、`SHA256SUMS.txt` 与 `INSTALL-GUIDE-zh-CN.txt`（详见仓库根目录 [安装指南.txt](安装指南.txt)）。
+> - `v1.3.5-b40`：修复氮气加速真实线速度 `esi + 0x33C/0x344` 与车头速度 `0xD60`、刹车 `0xD80` / 倒车 `v_fwd` 判定、低燃料暗琥珀色环、`EGLContext` 重建保护，并补齐 12 种语言 XML 缺失词条 288 条（15 语言零缺失）。Redmi 真机实测 2.2s 直线加速 `0 → 40 → 112 km/h`。
+> - `v1.3.4-b39`：修复「锁定竖屏」无效及被 SDL2 覆盖回横屏。
+> - `v1.3.3-b38` ～ `v1.3.0`：全套重绘 14 键 3 主题虚拟按键（F5 车况 / F6 后视镜 / 双模式氮气）、原生真宽屏与折叠屏热切换（默认关闭锁定 4:3）、2D HUD 分区锚定不拉伸、金手指沙盒开关与 `10:9` 触控映射修复。
+> - `v1.2.6-b34` ～ `v1.2.2-b30`：自动修复旧存档空比赛 BGM 播放列表、修复 `.mad` 过场动画黑屏与缺角、内置 16 种语言支持（兼容零售 3.5 `84 cars` `festrings.loc`）及 `/sdcard/NFS5` 完整版资源检测。
+> - 提醒：`v1.3.5-b40` APK 含静态重编译原生库 `libporsche_hle.so`（签名 `c743260d...147e9`），高清贴图包源自原版超分，均不含 EA 原版游戏文件；下方保留 `v1.1.0-b2` 纯目录检查启动器说明与工具。
 
 # ![《极品飞车5：保时捷之旅》Android 启动器 · NFS5 Android Launcher](docs/launcher.svg)
 

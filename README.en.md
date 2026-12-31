@@ -1,10 +1,10 @@
 > [!NOTE]
-> **Latest Release: `v1.2.6-b34` (Multilingual)** — Visit the [v1.2.6-b34 release page](https://github.com/fjqzzs/NFS5-Android-Launcher/releases/tag/v1.2.6-b34) to download dual-arch APKs (`arm64-v8a` / `x86_64`), optional `NFS5-HD-Texpack-Optional.zip`, `SHA256SUMS.txt`, and `INSTALL-GUIDE-zh-CN.txt` (Chinese guide: [安装指南.txt](安装指南.txt)).
-> - `v1.2.6-b34`: Adds `MusicPlaylistRepair` to parse `GameData/Music/zzzymus.viv` and auto-seed empty `CDPlayer` playlists (`0` tracks) in legacy saves (14 tracks in retail).
-> - `v1.2.5-b33`: Fixes `.mad` movie black screen, missing corners, and tap-to-skip (D3D7 textured-tile path + `t_drawquad` winding fix).
-> - `v1.2.3-b31`: 16-language support (including 9 bundled localization packs), compatible with retail 3.5 `84 cars` `festrings.loc`.
-> - `v1.2.2-b30`: Auto-detects `/sdcard/NFS5` and audits BGM / 12 movies / 182 Chronicle `.fsh` / 4 bonus cars / optional HD texpack.
-> - Notice: `v1.2.6-b34` APKs bundle statically recompiled `libporsche_hle.so` (signer `c743260d...147e9`), and the optional texpack is AI-upscaled from original textures (no EA base game files bundled). Below is the preserved `v1.1.0-b2` clean-room checker documentation and tools.
+> **Latest Release: `v1.3.5-b40` (Multilingual)** — Visit the [v1.3.5-b40 release page](https://github.com/fjqzzs/NFS5-Android-Launcher/releases/tag/v1.3.5-b40) to download dual-arch APKs (`arm64-v8a` / `x86_64`), optional `NFS5-HD-Texpack-Optional.zip`, `SHA256SUMS.txt`, and `INSTALL-GUIDE-zh-CN.txt` (Chinese guide: [安装指南.txt](安装指南.txt)).
+> - `v1.3.5-b40`: Fixes Nitro true world linear velocity (`esi + 0x33C/0x344`, forward `0xD60`), brake byte `0xD80`, reverse check `v_fwd`, low-fuel (`<12%`) dim-amber ring, `EGLContext` guard, and 288 missing XML strings across 12 locales (0 missing across 15 locales). Verified on Redmi: 2.2 s boost `0 → 40 → 112 km/h`.
+> - `v1.3.4-b39`: Fixes portrait orientation lock being overridden by SDL2.
+> - `v1.3.3-b38` – `v1.3.0`: Redesigned 14-key 3-theme pad (F5 telemetry, F6 chase mirror, dual-mode Nitro), true widescreen & foldable hot-switch (default OFF → 4:3), anchored 2D HUD, cheat sandbox toggle, and `10:9` touch mapping fix.
+> - `v1.2.6-b34` – `v1.2.2-b30`: Auto-seeds empty in-race BGM playlists in legacy saves, fixes `.mad` movie black screen/missing corners, adds 16-language support (retail 3.5 `84 cars` `festrings.loc`), and audits `/sdcard/NFS5` assets.
+> - Notice: `v1.3.5-b40` APKs bundle statically recompiled `libporsche_hle.so` (signer `c743260d...147e9`), and the optional texpack is AI-upscaled from original textures (no EA base game files bundled). Below is the preserved `v1.1.0-b2` clean-room checker documentation and tools.
 
 # ![Need for Speed: Porsche Unleashed · NFS5 Android Launcher](docs/launcher.svg)
 
